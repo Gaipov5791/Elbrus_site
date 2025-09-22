@@ -43,6 +43,9 @@ header h1 {
     margin: 0;
     font-size: 28px;
 }
+header .muted { /* Убран inline-стиль для лучшей практики */
+    font-size: 14px;
+}
 nav {
     background: #e2e8f0;
 }
@@ -56,6 +59,7 @@ nav a {
     color: var(--ink);
     text-decoration: none;
     font-weight: 600;
+    font-size: 16px; /* Базовый размер шрифта для навигации */
 }
 .hero {
     background: #0ea5e914;
@@ -97,6 +101,7 @@ nav a {
     padding: 10px 16px;
     border-radius: 10px;
     text-decoration: none;
+    font-size: 16px; /* Базовый размер для кнопок */
 }
 .btn.outline {
     background: transparent;
@@ -108,6 +113,10 @@ section {
 }
 h2 {
     margin: 0 0 12px;
+    font-size: 24px; /* Базовый размер для h2 */
+}
+h3 {
+    font-size: 18px; /* Базовый размер для h3 */
 }
 ul {
     margin: 8px 0 0 20px;
@@ -116,6 +125,7 @@ ul {
     width: 100%;
     border-collapse: collapse;
     margin-top: 8px;
+    font-size: 14px; /* Базовый размер для таблицы */
 }
 .table th, .table td {
     border: 1px solid #e5e7eb;
@@ -127,6 +137,7 @@ footer {
     color: #cbd5e1;
     padding: 28px 0;
     margin-top: 20px;
+    font-size: 14px; /* Базовый размер для футера */
 }
 .muted {
     color: var(--muted);
@@ -148,4 +159,65 @@ footer {
 }
 .right {
     margin-left: auto;
+}
+
+/* --- Стили для мобильных устройств (экраны до 768px) --- */
+@media (max-width: 768px) {
+    header .container.flex {
+        flex-direction: column; /* Элементы шапки stack'уются */
+        align-items: flex-start; /* Выравнивание по левому краю */
+    }
+    header .right {
+        margin-left: 0; /* Убираем авто-отступ для кнопок, чтобы они не были справа */
+        width: 100%; /* Занимают всю ширину */
+        display: flex; /* Делаем кнопки flex-элементами для контроля расположения */
+        gap: 12px; /* Расстояние между кнопками */
+    }
+    header .right .btn {
+        flex: 1; /* Кнопки равномерно распределяются по ширине */
+        text-align: center; /* Текст в кнопках по центру */
+    }
+
+    header h1 {
+        font-size: 24px; /* Уменьшаем h1 */
+    }
+    nav .container {
+        flex-direction: column; /* Элементы навигации stack'уются */
+        align-items: flex-start;
+        gap: 8px; /* Меньший зазор между ссылками */
+    }
+    nav a {
+        font-size: 14px; /* Уменьшаем шрифт навигации */
+    }
+    h2 {
+        font-size: 20px; /* Уменьшаем h2 */
+    }
+    h3 {
+        font-size: 16px; /* Уменьшаем h3 */
+    }
+    .kpi {
+        flex-direction: column; /* KPI элементы stack'уются */
+        gap: 16px;
+    }
+    .kpi .num {
+        font-size: 22px; /* Уменьшаем числа KPI */
+    }
+    .btn {
+        padding: 8px 12px; /* Меньшие отступы у кнопок */
+        font-size: 14px; /* Уменьшаем шрифт кнопок */
+    }
+    .table th, .table td {
+        padding: 6px; /* Меньшие отступы в таблице */
+        font-size: 12px; /* Меньший шрифт в таблице */
+    }
+    footer {
+        padding: 20px 0; /* Меньший padding для футера */
+        font-size: 12px; /* Меньший шрифт в футере */
+    }
+    p, ul, li {
+        font-size: 14px; /* Уменьшаем размер основного текста */
+    }
+    .card {
+        padding: 12px; /* Меньшие отступы в карточках */
+    }
 }
